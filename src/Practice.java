@@ -1,4 +1,6 @@
 import java.util.Set;
+import java.util.TreeSet;
+
 
 public class Practice {
 
@@ -18,7 +20,21 @@ public class Practice {
      *         or an empty set if root is null
      */
     public static Set<Integer> allValues(TreeNode root) {
-        return null;
+        if (root == null) {
+            return new TreeSet<>();
+        }
+        Set<Integer> values = new TreeSet<>();
+        traverse(root, values);
+        return values;
+    }
+
+    private static void traverse(TreeNode node, Set<Integer> values) {
+        if (node == null) {
+            return;
+        }
+        values.add(node.data);
+        traverse(node.left, values);
+        traverse(node.right, values);
     }
 
     /**
@@ -41,8 +57,26 @@ public class Practice {
      *         or an empty set if there are none or root is null
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
-        return null;
+         if (root == null) {
+            return new TreeSet<>();
+        }
+        Set<Integer> val = new TreeSet<>();
+        oneChild(root, val);
+        return val;
     }
+
+    private static void oneChild(TreeNode node, Set<Integer> values) {
+        if (node == null) {
+            return;
+        }
+        if (node.left == null && node.right != null || node.left != null && node.right == null){
+            values.add(node.data);}
+
+        oneChild(node.left, values);
+        oneChild(node.right, values);
+    }
+    
+    
 
     /**
      * Returns how many different even values are held in the tree.
