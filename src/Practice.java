@@ -1,5 +1,6 @@
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.HashSet;
 
 
 public class Practice {
@@ -21,9 +22,9 @@ public class Practice {
      */
     public static Set<Integer> allValues(TreeNode root) {
         if (root == null) {
-            return new TreeSet<>();
+            return new HashSet<>();
         }
-        Set<Integer> values = new TreeSet<>();
+        Set<Integer> values = new HashSet<>();
         traverse(root, values);
         return values;
     }
@@ -58,9 +59,9 @@ public class Practice {
      */
     public static Set<Integer> oneChildValues(TreeNode root) {
          if (root == null) {
-            return new TreeSet<>();
+            return new HashSet<>();
         }
-        Set<Integer> val = new TreeSet<>();
+        Set<Integer> val = new HashSet<>();
         oneChild(root, val);
         return val;
     }
@@ -98,7 +99,26 @@ public class Practice {
      *         or 0 if there are none or root is null
      */
     public static int countUniqueEvens(TreeNode root) {
-        return 0;
+         if (root == null) {
+            return 0;
+        }
+        Set<Integer> val = new HashSet<>();
+        uniqueEvens(root, val);
+        return val.size();
+    }
+
+    private static void uniqueEvens(TreeNode root, Set<Integer> values) {
+        if (root == null) {
+            return;
+        }
+       if ( root.data % 2 ==0){
+        values.add(root.data);
+       }
+        uniqueEvens(root.left, values);
+        uniqueEvens(root.right, values);
+        
+        
+    
     }
 
     /**
